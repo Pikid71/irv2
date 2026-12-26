@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Infrared</title>
+        <link rel="icon" href="/icon.png">
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <div class="sidebar">
+            <div class="nav-btn" onclick="openpage('home')"><img src="/icon.png" alt="Logo"></div>
+            <div class="nav-btn" onclick="openpage('register')">R<span>egister</span></div>
+            <div class="nav-btn" onclick="openpage('login')">L<span>ogin</span></div>
+            <div class="nav-btn" onclick="openpage('dashboard')">D<span>ashboard</span></div>
+            <div class="nav-btn" onclick="openpage('settings')">S<span>ettings</span></div>
+            <div class="nav-btn" onclick="openpage('profile')">P<span>rofile</span></div>
+            <div class="nav-btn" onclick="openpage('chat')">C<span>hat</span></div>
+            <div class="nav-btn" onclick="openpage('partners')">P<span>artners</span></div>
+        </div>
+        <div class="home" id="home">
+            <h1>Infrared</h1>
+            <p>Welcome to Infrared</p>
+            <p>New here? Register for free  <button style="width: fit-content" onclick="openpage('register')">Register</button></p>
+        </div>
+        <div class="register" id="register">
+            <h1>Register</h1>
+            <p>Please register for an account</p>
+            <input type="text" id="regusrinp" placeholder="Username">
+            <div id="regusrerr" class="error"></div>
+            <input type="email" id="regemailinp" placeholder="Email">
+            <div id="regemailerr" class="error"></div>
+            <input type="password" id="regpassinp" placeholder="Password">
+            <div id="regpasserr" class="error"></div>
+            <input type="password" id="regpass2inp" placeholder="Confirm Password">
+            <div id="regpass2err" class="error"></div>
+            <button onclick="register()">Register</button>
+        </div>
+        <div class="vcode" id="vcode">
+            <h1>Verification Code</h1>
+            <p>Please enter the verification code sent to your email</p>
+            <input type="text" id="vcodeinp" placeholder="Verification Code">
+            <div id="vcodeerr" class="error"></div>
+            <button onclick="vcode()">Verify</button>
+        </div>
+        <div class="login" id="login">
+            <h1>Login</h1>
+            <p>Please login to your account</p>
+            <input type="text" id="loginusrinp" placeholder="Username">
+            <div id="loginusrerr" class="error"></div>
+            <input type="password" id="loginpassinp" placeholder="Password">
+            <div id="loginpasserr" class="error"></div>
+            <button onclick="login()">Login</button>
+        </div>
+        <div class="dashboard" id="dashboard">
+            <h1>Dashboard</h1>
+            <p>Welcome to your dashboard</p>
+        </div>
+        <div class="settings" id="settings">
+            <h1>Settings</h1>
+            <p>Manage your settings</p>
+        </div>
+        <div class="profile" id="profile">
+            <h1>Profile</h1>
+            <p>View your profile</p>
+        </div>
+        <div class="chat" id="chat">
+            <div class="chat-sidebar">
+                <div class="chat-sidebar-header">Chat Rooms</div>
+                <div class="chat-rooms-cont">
+                    <div class="chat-room" onclick="openchatroom('announcements')">announcements</div>
+                    <div class="chat-room" onclick="openchatroom('general')">general</div>
+                </div>
+                <div class="chat-stats-cont">
+                    <div class="chat-stats">Users Online: <span id="users-online">0</span></div>
+                </div>
+            </div>
+            <div class="chat-cont" id="chat-cont">
+                <div class="chat-header" id="chat-header">Chat</div>
+                <div class="chatcont" id="chatcont"></div>
+                <div class="chat-input-cont">
+                    <input type="text" id="chatinp" placeholder="Type a message..." onkeydown="if(event.key === 'Enter'){sendmessage()}">
+                    <button onclick="sendmessage()">Send</button>
+                </div>
+            </div>
+
+        </div>
+        <div class="partners" id="partners">
+            <h1>Partners</h1>
+            <p>View our partners</p>
+        </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/script.js"></script>
+    </body>
+</html>
